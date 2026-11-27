@@ -1,6 +1,8 @@
 <?php
 
 use Wsmallnews\Shop\Filament\Pages\GeneralSetting;
+use Wsmallnews\Support\Filament\Resources\Compositions\CompositionResource;
+use Wsmallnews\Support\Filament\Resources\Pages\PageResource;
 
 // config for Wsmallnews/Shop
 
@@ -22,7 +24,11 @@ return [
             'navigation_group' => 'sn-shop::shop.global_default.navigation_group',
         ],
 
-        'resources' => [],
+        'resources' => [
+            // support 的编排 / 站点页资源零代码注册：module_id 由注册插件注入，默认主 scope
+            CompositionResource::class,
+            PageResource::class,
+        ],
 
         'pages' => [
             // 商城站点的设置页（站点 / SEO / 联系方式 / 法律信息）
@@ -86,6 +92,7 @@ return [
             'index' => '/',
             'products' => 'products',
             'product-detail' => 'product-detail/{id}',
+            'pages-show' => 'pages/{slug}',
 
             // 全局搜索结果页（search.display = 'page' 时搜索框回车跳转目标）
             'search' => 'search',
@@ -111,6 +118,20 @@ return [
             // 商城交易页（需登录）
             'order-confirm' => 'order-confirm',
             'pay-cashier' => 'pay-cashier',
+        ],
+
+        /**
+         * 站点 sitemap（{prefix}/sitemap.xml 端点与来源注册）
+         *
+         * enabled 之外的键整节透传到 sitemap 注册表（Sitemap::config）：
+         * 站点 options 或本节的键覆盖 support 兜底 config('sn-support.sitemap.*')，
+         * 可覆盖键见 support 包 config/sn-support.php 的 sitemap 节（如 cache_ttl）。
+         */
+        'sitemap' => [
+            /**
+             * 是否启用本站点的 sitemap 端点
+             */
+            'enabled' => true,
         ],
 
         /**

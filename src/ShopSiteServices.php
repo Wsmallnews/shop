@@ -3,10 +3,12 @@
 namespace Wsmallnews\Shop;
 
 use Illuminate\Contracts\Container\Container;
+use Wsmallnews\Shop\Boot\RegisterComposition;
 use Wsmallnews\Shop\Boot\RegisterSiteRoutes;
 use Wsmallnews\Shop\Boot\RegisterSiteSearch;
 use Wsmallnews\Shop\Boot\RegisterSiteSeo;
 use Wsmallnews\Shop\Boot\RegisterSiteSidebar;
+use Wsmallnews\Shop\Boot\RegisterSiteSitemap;
 use Wsmallnews\Shop\Boot\RegisterUserConfig;
 use Wsmallnews\Support\Features\Site\SiteService;
 use Wsmallnews\Support\Features\Site\SiteServicePipeline;
@@ -23,7 +25,9 @@ use Wsmallnews\Support\Features\Site\SiteServicePipeline;
 final class ShopSiteServices
 {
     /** @var list<class-string> */
-    public const MODULE_REGISTRARS = [];
+    public const MODULE_REGISTRARS = [
+        RegisterComposition::class,
+    ];
 
     /** @var list<class-string<SiteService>> */
     public const SITE_SERVICES = [
@@ -31,6 +35,7 @@ final class ShopSiteServices
         RegisterSiteSearch::class,
         RegisterSiteSeo::class,
         RegisterSiteSidebar::class,
+        RegisterSiteSitemap::class,
         RegisterUserConfig::class,
     ];
 

@@ -20,6 +20,9 @@ return [
         'order_confirm' => '确认订单',
         'order_confirm_empty' => '没有待确认的商品',
         'order_confirm_empty_description' => '请先选择商品，再进入确认订单页',
+        'page_detail' => '页面详情',
+        'home_empty' => '首页尚未配置：请先在后台「编排」创建版块并绑定到「页面」，再到「导航」将节点设为首页并绑定该页面',
+
         'pay_cashier' => '收银台',
         'pay_no_order' => '未找到待支付的订单',
         'pay_order_missing' => '订单不存在',
@@ -82,6 +85,14 @@ return [
 
     'general_setting_page' => [
         'navigation_label' => '基础设置',
+    ],
+
+    'content_type' => [
+        'products' => '商品列表',
+        'product_detail' => '商品详情',
+
+        'select_product' => '选择商品',
+        'select_product_placeholder' => '请选择要展示的商品',
     ],
 
     'auth' => [

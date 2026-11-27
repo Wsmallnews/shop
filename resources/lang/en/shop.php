@@ -20,6 +20,9 @@ return [
         'order_confirm' => 'Confirm Order',
         'order_confirm_empty' => 'No items to confirm',
         'order_confirm_empty_description' => 'Pick a product before opening the confirm page',
+        'page_detail' => 'Page',
+        'home_empty' => 'The home page is not set up yet: create a composition under "Compositions" and bind it to a page, then mark a navigation node as the home page and bind that page',
+
         'pay_cashier' => 'Cashier',
         'pay_no_order' => 'No pending order found',
         'pay_order_missing' => 'Order not found.',
@@ -82,6 +85,14 @@ return [
 
     'general_setting_page' => [
         'navigation_label' => 'General Settings',
+    ],
+
+    'content_type' => [
+        'products' => 'Product List',
+        'product_detail' => 'Product Detail',
+
+        'select_product' => 'Select Product',
+        'select_product_placeholder' => 'Pick the product to show',
     ],
 
     'auth' => [

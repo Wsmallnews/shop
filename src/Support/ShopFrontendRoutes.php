@@ -12,6 +12,7 @@ use Wsmallnews\Shop\Livewire\Auth\ResetPassword;
 use Wsmallnews\Shop\Livewire\Auth\VerifyEmail;
 use Wsmallnews\Shop\Livewire\Index;
 use Wsmallnews\Shop\Livewire\Order\Confirm;
+use Wsmallnews\Shop\Livewire\Pages\Page as PagesPage;
 use Wsmallnews\Shop\Livewire\Pay\Cashier;
 use Wsmallnews\Shop\Livewire\Product\Detail as ProductDetail;
 use Wsmallnews\Shop\Livewire\Product\Products as ProductList;
@@ -23,6 +24,7 @@ use Wsmallnews\Shop\Livewire\Settings\Password as SettingsPassword;
 use Wsmallnews\Shop\Livewire\Settings\Profile as SettingsProfile;
 use Wsmallnews\Shop\Livewire\Settings\TwoFactor;
 use Wsmallnews\Shop\ShopPlugin;
+use Wsmallnews\Support\Facades\Sitemap;
 use Wsmallnews\Support\Facades\SiteRoutes;
 use Wsmallnews\Support\Features\Site\Site;
 use Wsmallnews\User\Http\Controllers\Auth\VerifyEmailController;
@@ -78,6 +80,10 @@ class ShopFrontendRoutes
         }
 
         $group->group(function () use ($site, $pluginId, $guard): void {
+            // 站点级 sitemap 端点：归属当前模块，缓存键与 scope 都按当前 site 隔离
+            if ((bool) $site->getOption('sitemap.enabled', true)) {
+                Sitemap::routes($pluginId, $site);
+            }
 
             // 不登录api
             Route::middleware('shop-guest:' . $guard)->group(function () use ($site, $pluginId): void {
@@ -133,6 +139,9 @@ class ShopFrontendRoutes
 
             // Host extensions: public routes (before pages/{slug}, so a static URI is never swallowed)
             SiteRoutes::apply($pluginId, $site, self::SLOT_PUBLIC);
+
+            // 站点页面（Page 实体：slug → composition 绑定）
+            Route::get(self::uri($site, 'pages-show'), PagesPage::class)->name('pages.show');
 
             if (self::searchEnabled($site)) {
                 // 搜索结果页（页面地址由 site route_uris.search 配置；回车跳转地址经 Search::page 注册）
