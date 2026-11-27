@@ -98,6 +98,7 @@
             </div>
         </div>
 
-        {{-- 商城页脚：cms footer 组件为 cms 自用（scopeable 由其调用处传入），shop 后续按需自建 --}}
+        {{-- 页脚：shop 自己的组件，读商城站点的设置，底部导航读本站点的 footer 分区 --}}
+        <livewire:sn-shop::components.footer />
     </div>
 </div>

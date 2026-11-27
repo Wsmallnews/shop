@@ -1,5 +1,7 @@
 <?php
 
+use Wsmallnews\Cms\Filament\Pages\Navigation\Footer\FooterNavigationPage;
+use Wsmallnews\Cms\Filament\Pages\Navigation\NavigationPage;
 use Wsmallnews\Shop\Filament\Pages\GeneralSetting;
 use Wsmallnews\Support\Filament\Resources\Compositions\CompositionResource;
 use Wsmallnews\Support\Filament\Resources\Pages\PageResource;
@@ -31,7 +33,10 @@ return [
         ],
 
         'pages' => [
-            // 商城站点的设置页（站点 / SEO / 联系方式 / 法律信息）
+            // cms 提供导航页面类，shop 持有自己站点的实例：主导航在站点 base，
+            // 底部导航在 footer 子分区（由页面类 getScopeSuffix() 自述，前台 Footer 组件按它取数）
+            NavigationPage::class,
+            FooterNavigationPage::class,
             GeneralSetting::class,
         ],
     ],
