@@ -28,6 +28,7 @@
         "spatie/laravel-package-tools": "^1.15.0",
         "wsmallnews/cms": "^1.0",
         "wsmallnews/member": "^1.0",
+        "wsmallnews/order": "^1.0",
         "wsmallnews/pay": "^1.0",
         "wsmallnews/preference": "^1.0",
         "wsmallnews/product": "^1.0",
@@ -46,8 +47,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Wsmallnews\\Shop\\": "src/",
-            "Wsmallnews\\Shop\\Database\\Factories\\": "database/factories/"
+            "Wsmallnews\\Shop\\": "src/"
         }
     },
     "autoload-dev": {
@@ -71,10 +71,7 @@
         "laravel": {
             "providers": [
                 "Wsmallnews\\Shop\\ShopServiceProvider"
-            ],
-            "aliases": {
-                "Shop": "Wsmallnews\\Shop\\Facades\\Shop"
-            }
+            ]
         }
     },
     "minimum-stability": "dev",
