@@ -1,14 +1,13 @@
 @php
-    use Wsmallnews\Cms\Settings\GeneralSettings;
+    use Wsmallnews\Shop\Settings\GeneralSettings;
 
     // The container renders inside the page component, so settings and site options are read here,
     // once and up front; the markup below only consumes the variables.
-    // 站点身份（站名/logo）复用 cms 的全站设置，商城不重复维护一份
-    $general = app(GeneralSettings::class);
+    $settings = app(GeneralSettings::class);
 
-    $siteName = filled($general->site_name) ? $general->site_name : config('app.name');
-    $logoUrl = filled($general->logo) ? files_url($general->logo) : null;
-    $logoWithName = $general->logo_with_site_name;
+    $siteName = filled($settings->site_name) ? $settings->site_name : config('app.name');
+    $logoUrl = filled($settings->logo) ? files_url($settings->logo) : null;
+    $logoWithName = $settings->logo_with_site_name;
 
     $searchEnabled = $this->searchOption('enabled', true);
     $searchDisplay = $this->searchOption('display');

@@ -1,5 +1,7 @@
 <?php
 
+use Wsmallnews\Shop\Filament\Pages\GeneralSetting;
+
 // config for Wsmallnews/Shop
 
 return [
@@ -22,7 +24,10 @@ return [
 
         'resources' => [],
 
-        'pages' => [],
+        'pages' => [
+            // 商城站点的设置页（站点 / SEO / 联系方式 / 法律信息）
+            GeneralSetting::class,
+        ],
     ],
 
     /**

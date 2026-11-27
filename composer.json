@@ -23,6 +23,7 @@
     ],
     "require": {
         "filament/filament": "^4.0 || ^5.0",
+        "filament/spatie-laravel-settings-plugin": "^4.0 || ^5.0",
         "php": "^8.2",
         "spatie/laravel-package-tools": "^1.15.0",
         "wsmallnews/cms": "^1.0",
