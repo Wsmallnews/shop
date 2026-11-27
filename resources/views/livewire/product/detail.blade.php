@@ -1,15 +1,6 @@
-@php
-    use Wsmallnews\Shop\Support\Utils;
-
-    $scopeType = $this->getScopeType();
-    $scopeId = $this->getScopeId();
-
-    $confirmUrl = Utils::route('order.confirm');
-@endphp
-
-<x-dynamic-component :component="$this->getPageContainer()" :scope-type="$scopeType" :scope-id="$scopeId">
+<x-dynamic-component :component="$this->getPageContainer()">
     <div class="sn-content">
-        {{-- 产品详情：产品数据与规格选择由 product 组件承载（scope/认证用户由调用方传入） --}}
-        <livewire:sn-product::components.product.product :scope-type="$scopeType" :scope-id="$scopeId" :id="$id" :auth-user="$authUser" />
+        {{-- Product detail: the product component owns data and spec selection; the signed-in identity is lent by this page --}}
+        <livewire:sn-product::components.product.product :id="$id" :auth-user="$authUser" />
     </div>
 </x-dynamic-component>

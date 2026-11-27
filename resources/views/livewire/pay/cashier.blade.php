@@ -1,17 +1,13 @@
 @php
     use Filament\Support\Icons\Heroicon;
-    use Wsmallnews\Shop\Support\Utils;
 
-    $scopeType = $this->getScopeType();
-    $scopeId = $this->getScopeId();
-
-    $userAddressColumns = [
+    $payMethodsColumns = [
         'md' => 2,
         '2xl' => 3,
     ];
 @endphp
 
-<x-dynamic-component :component="$this->getPageContainer()" :scope-type="$scopeType" :scope-id="$scopeId">
+<x-dynamic-component :component="$this->getPageContainer()">
     <div class="sn-content">
         @if ($order)
             {{-- 订单金额与支付方式（pay 包组件：选中后向上分发 sn-pay-method-selected，由本页 payStart 处理） --}}
@@ -26,10 +22,10 @@
             </div>
 
             <div class="sn-container sn-padded w-full">
-                <livewire:sn-pay::components.pay-methods :user="$user" :columns="$userAddressColumns" />
+                <livewire:sn-pay::components.pay-methods :user="$user" :columns="$payMethodsColumns" />
             </div>
         @else
-            {{-- 无订单上下文（未登录 / 单号缺失 / 订单不存在） --}}
+            {{-- No order to pay: not signed in, order number missing, or the order lives outside this site --}}
             <x-sn-support::empty
                 :icon="Heroicon::OutlinedCreditCard"
                 icon-color="gray"

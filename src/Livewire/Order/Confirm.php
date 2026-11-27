@@ -2,10 +2,9 @@
 
 namespace Wsmallnews\Shop\Livewire\Order;
 
-use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\On;
 use Wsmallnews\Shop\Livewire\Base;
-use Wsmallnews\Shop\Support\Utils;
+use Wsmallnews\Support\Contracts\HasSnIdentifiable;
 use Wsmallnews\Support\Facades\Seo;
 
 class Confirm extends Base
@@ -16,38 +15,36 @@ class Confirm extends Base
 
     public string $from = 'product-detail';
 
-    public ?Model $user;
+    public ?HasSnIdentifiable $user;
 
     public function mount(): void
     {
-        $this->user = Utils::getAuthUser();
+        $this->user = $this->getAuthUser();
 
-        $this->type = request()->get('type', $this->type);
+        $this->type = request()->query('type', $this->type);
 
-        $relateItems = request()->get('relate_items', $this->relateItems);
-        $this->relateItems = is_array($relateItems) ? $relateItems : json_decode($relateItems, true);
+        // Anything that does not decode to a list leaves the page empty instead of failing further down.
+        $relateItems = request()->query('relate_items', []);
+        $relateItems = is_string($relateItems) ? json_decode($relateItems, true) : $relateItems;
+        $this->relateItems = is_array($relateItems) ? $relateItems : [];
 
-        $this->from = request()->get('from', $this->from);
+        $this->from = request()->query('from', $this->from);
     }
 
     /**
-     * 订单创建完成（order 包 Confirm 组件派发）→ 携单号跳转收银台。
-     *
-     * 宿主对「结果事实」事件的跳转响应用 PHP #[On] + redirect（Livewire 原生），
-     * 不用页面内联 Alpine 监听——SPA（wire:navigate）跳转经 morph 更新页面，
-     * 内联脚本一律不执行（F1 完整形态，规则见 component-events.md）。
+     * Answer the order component's "order created" event by redirecting to the cashier.
+     * The redirect must be a PHP #[On] listener: inline Alpine listeners never run under SPA navigation.
      */
     #[On('sn-order-created')]
     public function gotoCashier(string $order_sn): void
     {
-        $this->redirect(Utils::route('pay.cashier') . '?order_sn=' . $order_sn);
+        $this->redirect($this->site()?->route('pay.cashier') . '?order_sn=' . $order_sn);
     }
 
     public function render()
     {
         Seo::title(__('sn-shop::shop.frontend.order_confirm'))->robots('noindex');
 
-        return view('sn-shop::livewire.order.confirm', [
-        ])->layout(Utils::getLayout());
+        return view('sn-shop::livewire.order.confirm')->layout($this->getLayout());
     }
 }

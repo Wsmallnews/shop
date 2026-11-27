@@ -3,7 +3,6 @@
 namespace Wsmallnews\Shop\Livewire\Auth;
 
 use Wsmallnews\Shop\Livewire\Base;
-use Wsmallnews\Shop\Support\Utils;
 use Wsmallnews\Support\Facades\Seo;
 
 class ForgotPassword extends Base
@@ -13,6 +12,6 @@ class ForgotPassword extends Base
         Seo::title(__('sn-shop::shop.auth.forgot_password'))->robots('noindex');
 
         return view('sn-shop::livewire.auth.forgot-password', [
-        ])->layout(Utils::getLayout());
+        ])->layout($this->getLayout());
     }
 }

@@ -2,7 +2,6 @@
 
 namespace Wsmallnews\Shop\Livewire;
 
-use Wsmallnews\Shop\Support\Utils;
 use Wsmallnews\Support\Facades\Seo;
 
 /**
@@ -17,6 +16,6 @@ class Search extends Base
 
         return view('sn-shop::livewire.search', [
             //
-        ])->layout(Utils::getLayout());
+        ])->layout($this->getLayout());
     }
 }

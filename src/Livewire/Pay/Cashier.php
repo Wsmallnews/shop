@@ -2,28 +2,27 @@
 
 namespace Wsmallnews\Shop\Livewire\Pay;
 
-use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\On;
 use Wsmallnews\Order\Enums\Order\PayStatus;
 use Wsmallnews\Order\Enums\Order\Status;
 use Wsmallnews\Order\Models\Order;
 use Wsmallnews\Shop\Livewire\Base;
-use Wsmallnews\Shop\Support\Utils;
+use Wsmallnews\Support\Contracts\HasSnIdentifiable;
 use Wsmallnews\Support\Facades\Seo;
 
 class Cashier extends Base
 {
     public ?string $orderSn;
 
-    public ?Model $user;
+    public ?HasSnIdentifiable $user;
 
     public ?Order $order;
 
     public function mount(): void
     {
-        $this->user = Utils::getAuthUser();
+        $this->user = $this->getAuthUser();
 
-        $this->orderSn = request()->get('order_sn', '');
+        $this->orderSn = request()->query('order_sn', '');
 
         $this->setOrder();
     }
@@ -36,8 +35,9 @@ class Cashier extends Base
             return;
         }
 
-        // 买家维度查单（buyer 多态；orders() 关联随阶段 C buyer 契约落地）
+        // The site scope is required although the buyer is checked: one identity is shared by every shop site.
         $this->order = Order::query()
+            ->siteContext()
             ->where('buyer_type', $this->user->getMorphClass())
             ->where('buyer_id', $this->user->getKey())
             ->where('order_sn', $this->orderSn)
@@ -50,19 +50,19 @@ class Cashier extends Base
         $this->setOrder();
 
         if (is_null($this->order)) {
-            $this->error('订单不存在');
+            $this->error(__('sn-shop::shop.frontend.pay_order_missing'));
 
             return;
         }
 
         if ($this->order->status === Status::Closed) {
-            $this->error('订单已失效');
+            $this->error(__('sn-shop::shop.frontend.pay_order_closed'));
 
             return;
         }
 
         if ($this->order->pay_status === PayStatus::Paid) {
-            $this->error('订单已支付');
+            $this->error(__('sn-shop::shop.frontend.pay_order_paid'));
 
             return;
         }
@@ -94,7 +94,6 @@ class Cashier extends Base
     {
         Seo::title(__('sn-shop::shop.frontend.pay_cashier'))->robots('noindex');
 
-        return view('sn-shop::livewire.pay.cashier', [
-        ])->layout(Utils::getLayout());
+        return view('sn-shop::livewire.pay.cashier')->layout($this->getLayout());
     }
 }

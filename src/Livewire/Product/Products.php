@@ -3,7 +3,6 @@
 namespace Wsmallnews\Shop\Livewire\Product;
 
 use Wsmallnews\Shop\Livewire\Base;
-use Wsmallnews\Shop\Support\Utils;
 use Wsmallnews\Support\Facades\Seo;
 
 class Products extends Base
@@ -13,6 +12,6 @@ class Products extends Base
         Seo::title(__('sn-shop::shop.frontend.products'));
 
         return view('sn-shop::livewire.product.products', [
-        ])->layout(Utils::getLayout());
+        ])->layout($this->getLayout());
     }
 }

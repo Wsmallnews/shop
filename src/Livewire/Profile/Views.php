@@ -3,7 +3,6 @@
 namespace Wsmallnews\Shop\Livewire\Profile;
 
 use Wsmallnews\Shop\Livewire\Base;
-use Wsmallnews\Shop\Support\Utils;
 use Wsmallnews\Support\Facades\Seo;
 
 class Views extends Base
@@ -12,12 +11,12 @@ class Views extends Base
     {
         Seo::title(__('sn-shop::shop.sidebar.profile_views'))->robots('noindex');
         $breadcrumbs = [
-            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => Utils::route('profile')],
-            ['label' => __('sn-shop::shop.sidebar.profile_views'), 'url' => Utils::route('profile.views')],
+            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->site()?->route('profile')],
+            ['label' => __('sn-shop::shop.sidebar.profile_views'), 'url' => $this->site()?->route('profile.views')],
         ];
 
         return view('sn-shop::livewire.profile.views', [
             'breadcrumbs' => $breadcrumbs,
-        ])->layout(Utils::getLayout());
+        ])->layout($this->getLayout());
     }
 }

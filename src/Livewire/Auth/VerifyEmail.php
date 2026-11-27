@@ -3,7 +3,6 @@
 namespace Wsmallnews\Shop\Livewire\Auth;
 
 use Wsmallnews\Shop\Livewire\Base;
-use Wsmallnews\Shop\Support\Utils;
 use Wsmallnews\Support\Facades\Seo;
 
 class VerifyEmail extends Base
@@ -20,6 +19,6 @@ class VerifyEmail extends Base
         Seo::title(__('sn-shop::shop.auth.verify_email'))->robots('noindex');
 
         return view('sn-shop::livewire.auth.verify-email', [
-        ])->layout(Utils::getLayout());
+        ])->layout($this->getLayout());
     }
 }

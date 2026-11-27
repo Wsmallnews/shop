@@ -2,7 +2,6 @@
 
 namespace Wsmallnews\Shop\Livewire;
 
-use Wsmallnews\Shop\Support\Utils;
 use Wsmallnews\Support\Facades\Seo;
 
 class Profile extends Base
@@ -11,11 +10,11 @@ class Profile extends Base
     {
         Seo::title(__('sn-shop::shop.frontend.profile'))->robots('noindex');
         $breadcrumbs = [
-            ['label' => __('sn-shop::shop.frontend.profile'), 'url' => Utils::route('profile')],
+            ['label' => __('sn-shop::shop.frontend.profile'), 'url' => $this->site()?->route('profile')],
         ];
 
         return view('sn-shop::livewire.profile', [
             'breadcrumbs' => $breadcrumbs,
-        ])->layout(Utils::getLayout());
+        ])->layout($this->getLayout());
     }
 }
