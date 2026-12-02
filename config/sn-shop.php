@@ -52,22 +52,25 @@ return [
     'file_directory' => 'sn/shop/',
 
     /**
+     * 认证默认配置
+     *
+     * 放在顶层而不是 options：单个站点覆盖不了。插件注册到某个面板时可用
+     * ShopPlugin::make()->auth([...]) 按面板覆盖，同一面板内本插件的所有站点共用一份。
+     * 运行时统一读 Site 的 authGuard / authUserType，不要绕过 Site 读这里（拿不到面板级覆盖）。
+     */
+    'auth' => [
+        // 前台使用的 guard
+        'guard' => 'web',
+
+        // 认证主体类型：member（wsmallnews/member）或 user（wsmallnews/user）
+        'user_type' => 'member',
+    ],
+
+    /**
      * 商城 options（站点级覆盖的默认值集合：Site::getOption(name) 先读站点自己的
      * options，缺省回落本节；多站点时站点可用 options([...]) 覆盖任意键）
      */
     'options' => [
-        /**
-         * 认证配置（站点可通过 options.auth.* 覆盖）
-         */
-        'auth' => [
-            // 当前站点使用的 guard
-            'guard' => 'web',
-
-            // 认证主体类型：member（wsmallnews/member）或 user（wsmallnews/user）。
-            // 使用多租户时请设置为 member 模块。
-            'user_type' => 'member',
-        ],
-
         /**
          * 2FA 配置
          */
