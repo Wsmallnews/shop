@@ -4,7 +4,7 @@ namespace Wsmallnews\Shop\Boot;
 
 use Wsmallnews\Shop\Settings\GeneralSettings;
 use Wsmallnews\Shop\ShopPlugin;
-use Wsmallnews\Support\Facades\Seo;
+use Wsmallnews\Support\Facades\SeoRegistry;
 use Wsmallnews\Support\Features\Site\Site;
 use Wsmallnews\Support\Features\Site\SiteService;
 
@@ -16,7 +16,7 @@ final class RegisterSiteSeo extends SiteService
     public function register(Site $site): void
     {
         // Resolved per render: settings follow the site bound to the request, one set per site.
-        Seo::config(app(ShopPlugin::class)->getId(), function (): array {
+        SeoRegistry::config(app(ShopPlugin::class)->getId(), function (): array {
             $settings = app(GeneralSettings::class);
 
             return [
