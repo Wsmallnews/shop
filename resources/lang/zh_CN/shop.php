@@ -126,6 +126,10 @@ return [
         'settings_two_factor' => '双因素认证',
     ],
 
+    'wallets' => [
+        'balance' => '余额',
+    ],
+
     'product_resource' => [
         'model_label' => '商品',
     ],

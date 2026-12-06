@@ -126,6 +126,10 @@ return [
         'settings_two_factor' => 'Two-factor Authentication',
     ],
 
+    'wallets' => [
+        'balance' => 'Balance',
+    ],
+
     'product_resource' => [
         'model_label' => 'Product',
     ],

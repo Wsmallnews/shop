@@ -2,10 +2,13 @@
 
 namespace Wsmallnews\Shop\Livewire\Pay;
 
+use Filament\Notifications\Notification;
 use Livewire\Attributes\On;
 use Wsmallnews\Order\Enums\Order\PayStatus;
 use Wsmallnews\Order\Enums\Order\Status;
 use Wsmallnews\Order\Models\Order;
+use Wsmallnews\Pay\Exceptions\PayException;
+use Wsmallnews\Pay\Facades\Pay;
 use Wsmallnews\Shop\Livewire\Base;
 use Wsmallnews\Support\Contracts\HasSnIdentifiable;
 use Wsmallnews\Support\Facades\Seo;
@@ -50,43 +53,49 @@ class Cashier extends Base
         $this->setOrder();
 
         if (is_null($this->order)) {
-            $this->error(__('sn-shop::shop.frontend.pay_order_missing'));
+            $this->refuse(__('sn-shop::shop.frontend.pay_order_missing'));
 
             return;
         }
 
         if ($this->order->status === Status::Closed) {
-            $this->error(__('sn-shop::shop.frontend.pay_order_closed'));
+            $this->refuse(__('sn-shop::shop.frontend.pay_order_closed'));
 
             return;
         }
 
         if ($this->order->pay_status === PayStatus::Paid) {
-            $this->error(__('sn-shop::shop.frontend.pay_order_paid'));
+            $this->refuse(__('sn-shop::shop.frontend.pay_order_paid'));
 
             return;
         }
 
-        // 发起支付：channel + method 定位渠道操作器；金额默认剩余应付（分批/定金可传指定金额）
-        $payResult = app('sn-pay')
-            ->payer($this->user)
-            ->payable($this->order)
-            ->channel($channel, $method)
-            ->pay();
+        // 发起支付：金额默认剩余应付（分批/定金由单据自己决定，收银台不传金额）
+        try {
+            $result = Pay::checkout($this->order, $this->user)->via($channel, $method)->pay();
+        } catch (PayException $e) {
+            // pay throws user-facing messages already translated (余额不足、渠道下不了单、...)
+            $this->refuse($e->getMessage());
 
-        if ($payResult->isPaid()) {
+            return;
+        }
+
+        // pay settled a fresh locked copy of the order; show what it now says.
+        $this->order->refresh();
+
+        if ($result->isPaid()) {
             // 余额类支付直接完成
-            $this->dispatch('sn-pay-finished', ['pay_sn' => $payResult->payRecord->pay_sn]);
+            $this->dispatch('sn-pay-finished', ['pay_sn' => $result->record->pay_sn]);
 
             return;
         }
 
         // 第三方预下单结果（二维码/唤起参数/跳转），前端按 method 消费
         $this->dispatch('sn-pay-prepay-result', [
-            'pay_sn' => $payResult->payRecord->pay_sn,
+            'pay_sn' => $result->record->pay_sn,
             'channel' => $channel,
             'method' => $method,
-            'result' => $payResult->sdkResult,
+            'result' => $result->payload,
         ]);
     }
 
@@ -95,5 +104,13 @@ class Cashier extends Base
         Seo::title(__('sn-shop::shop.frontend.pay_cashier'))->robots('noindex');
 
         return view('sn-shop::livewire.pay.cashier')->layout($this->getLayout());
+    }
+
+    protected function refuse(string $message): void
+    {
+        Notification::make()
+            ->title($message)
+            ->danger()
+            ->send();
     }
 }

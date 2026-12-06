@@ -34,7 +34,8 @@
         "wsmallnews/product": "^1.0",
         "wsmallnews/profile": "^1.0",
         "wsmallnews/support": "^1.0",
-        "wsmallnews/user": "^1.0"
+        "wsmallnews/user": "^1.0",
+        "wsmallnews/wallet": "^1.0"
     },
     "require-dev": {
         "laravel/pint": "^1.0",

@@ -10,13 +10,14 @@ use Wsmallnews\Shop\Boot\RegisterSiteSeo;
 use Wsmallnews\Shop\Boot\RegisterSiteSidebar;
 use Wsmallnews\Shop\Boot\RegisterSiteSitemap;
 use Wsmallnews\Shop\Boot\RegisterUserConfig;
+use Wsmallnews\Shop\Boot\RegisterWallets;
 use Wsmallnews\Support\Features\Site\SiteService;
 use Wsmallnews\Support\Features\Site\SiteServicePipeline;
 
 /**
  * All registrations owned by the shop module, split by lifecycle:
  *
- * - MODULE_REGISTRARS run once at boot (module config, sources, menus);
+ * - MODULE_REGISTRARS run once at boot (module config, sources, menus, wallets);
  * - SITE_SERVICES run once per registered site after every panel booted.
  *
  * A module-keyed registry must not move into SITE_SERVICES before it supports
@@ -27,6 +28,7 @@ final class ShopSiteServices
     /** @var list<class-string> */
     public const MODULE_REGISTRARS = [
         RegisterComposition::class,
+        RegisterWallets::class,
     ];
 
     /** @var list<class-string<SiteService>> */

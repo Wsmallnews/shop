@@ -1,10 +1,5 @@
 @php
     use Filament\Support\Icons\Heroicon;
-
-    $payMethodsColumns = [
-        'md' => 2,
-        '2xl' => 3,
-    ];
 @endphp
 
 <x-dynamic-component :component="$this->getPageContainer()">
@@ -21,8 +16,12 @@
                 </div>
             </div>
 
+            {{-- 支付方式：pay 包组件，卡片皮由本容器提供（contained=false）；选中后向上分发 sn-pay-method-selected，由本页 payStart 处理 --}}
             <div class="sn-container sn-padded w-full">
-                <livewire:sn-pay::components.pay-methods :user="$user" :columns="$payMethodsColumns" />
+                <livewire:sn-pay::components.pay-methods
+                    :options="\Wsmallnews\Pay\Facades\Pay::options($order, $user)"
+                    :contained="false"
+                />
             </div>
         @else
             {{-- No order to pay: not signed in, order number missing, or the order lives outside this site --}}

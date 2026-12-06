@@ -72,6 +72,16 @@ return [
      */
     'options' => [
         /**
+         * 站点币种（模块级默认，站点可用 site()->options(['currencies' => [...]]) 整块覆盖）。
+         *
+         * default 必填：money 的基准币种永远属于站点，读不到就启动失败，不做全局兜底。
+         * enabled 省略时回落支持包白名单（sn-support.currencies），两者都必须落在白名单内。
+         */
+        'currencies' => [
+            'default' => 'CNY',
+        ],
+
+        /**
          * 2FA 配置
          */
         'two_factor' => [
