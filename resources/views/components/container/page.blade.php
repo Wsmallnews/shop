@@ -14,10 +14,10 @@
 
     // The user menu hides its theme switch when dark mode is off or forced
     $switchDarkMode = $this->themeOption('dark_mode', false) && ! $this->themeOption('dark_mode_forced', false);
-    $guard = $this->siteOption('auth.guard', 'web');
+    $guard = $this->getFrontendOption('auth.guard', 'web');
 
-    $loginUrl = $this->site()?->route('login');
-    $registerUrl = $this->site()?->route('register');
+    $loginUrl = $this->snRoute('login');
+    $registerUrl = $this->snRoute('register');
 
     $navStyle = $this->navigationOption('style', 'primary');
 @endphp
@@ -39,6 +39,7 @@
                 @if ($searchEnabled)
                     <div class="w-56 xl:w-64 focus-within:w-80 transition-[width] duration-300 ease-in-out">
                         <livewire:sn-support::components.search
+                            :module="app(\Wsmallnews\Shop\ShopPlugin::class)->getId()"
                             :limit="5"
                             :display="$searchDisplay"
                             placeholder="{{ __('sn-shop::shop.frontend.search_placeholder') }}"

@@ -14,15 +14,10 @@ class Footer extends Base
 {
     use Navigationable;
 
-    /** Footer runs on its own sub-scope, so its navigation type follows it. */
-    public static function getScopeSuffix(): string
+    /** Footer runs on its own partition, so its navigation type follows it. */
+    public static function getDefaultPartition(): string
     {
         return 'footer';
-    }
-
-    protected function typeScopeable(): array
-    {
-        return $this->getScopeable();
     }
 
     public function render()

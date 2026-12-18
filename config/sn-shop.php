@@ -27,14 +27,14 @@ return [
         ],
 
         'resources' => [
-            // support 的编排 / 站点页资源零代码注册：module_id 由注册插件注入，默认主 scope
+            // support 的编排 / 站点页资源零代码注册：module_id 由注册插件注入，默认落在 main 分区
             CompositionResource::class,
             PageResource::class,
         ],
 
         'pages' => [
             // cms 提供导航页面类，shop 持有自己站点的实例：主导航在站点 base，
-            // 底部导航在 footer 子分区（由页面类 getScopeSuffix() 自述，前台 Footer 组件按它取数）
+            // 底部导航在 footer 子分区（由页面类 getDefaultPartition() 自述，前台 Footer 组件按它取数）
             NavigationPage::class,
             FooterNavigationPage::class,
             GeneralSetting::class,
@@ -45,11 +45,6 @@ return [
      * Custom models（商城自有模型暂缺，order/pay 等由各自包提供；按需在此登记）
      */
     'models' => [],
-
-    /**
-     * 文件基础目录，会自动拼接当前年月日 (仅用于 filament 默认上传组件 (Forms\Components\FileUpload))
-     */
-    'file_directory' => 'sn/shop/',
 
     /**
      * 认证默认配置
@@ -67,15 +62,15 @@ return [
     ],
 
     /**
-     * 商城 options（站点级覆盖的默认值集合：Site::getOption(name) 先读站点自己的
-     * options，缺省回落本节；多站点时站点可用 options([...]) 覆盖任意键）
+     * 商城模块行为默认值：插件注册 frontend 时通过 FrontendConfig::options() 覆盖，
+     * 未覆盖的键由 Frontend::getOptions() 从这里兜底。
      */
     'options' => [
         /**
-         * 站点币种（模块级默认，站点可用 site()->options(['currencies' => [...]]) 整块覆盖）。
+         * 站点币种（模块级默认，站点可在 frontend options 里用 currencies 整块覆盖）。
          *
          * default 必填：money 的基准币种永远属于站点，读不到就启动失败，不做全局兜底。
-         * enabled 省略时回落支持包白名单（sn-support.currencies），两者都必须落在白名单内。
+         * enabled 省略时回落支持包白名单（sn-support.currencies.enabled），两者都必须落在白名单内。
          */
         'currencies' => [
             'default' => 'CNY',
@@ -103,7 +98,7 @@ return [
         ],
 
         /**
-         * 各站共用的默认 URI；站点可在 site()->options(['route_uris' => [...]]) 覆盖单条。
+         * 各站共用的默认 URI；站点可在 frontend options 里用 route_uris 覆盖单条。
          * 键名与路由名同形（. 分隔），未声明的键按 `.` → `/` 推导地址（首页固定为 /）。
          */
         'route_uris' => [
@@ -142,8 +137,8 @@ return [
          * 站点 sitemap（{prefix}/sitemap.xml 端点与来源注册）
          *
          * enabled 之外的键整节透传到 sitemap 注册表（Sitemap::config）：
-         * 站点 options 或本节的键覆盖 support 兜底 config('sn-support.sitemap.*')，
-         * 可覆盖键见 support 包 config/sn-support.php 的 sitemap 节（如 cache_ttl）。
+         * 站点 options 或本节的键覆盖 support 兜底 config('sn.support.sitemap.*')，
+         * 可覆盖键见 support 包 config/sn/support.php 的 sitemap 节（如 cache_ttl）。
          */
         'sitemap' => [
             /**

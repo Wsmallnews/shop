@@ -14,8 +14,8 @@ class Addresses extends Base
     {
         Seo::title(__('sn-shop::shop.sidebar.profile_addresses'))->robots('noindex');
         $breadcrumbs = [
-            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->site()?->route('profile')],
-            ['label' => __('sn-shop::shop.sidebar.profile_addresses'), 'url' => $this->site()?->route('profile.addresses')],
+            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->snRoute('profile')],
+            ['label' => __('sn-shop::shop.sidebar.profile_addresses'), 'url' => $this->snRoute('profile.addresses')],
         ];
 
         return view('sn-shop::livewire.profile.addresses', [

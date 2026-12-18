@@ -20,12 +20,15 @@ use Wsmallnews\Shop\Http\Middleware\EnsureEmailIsVerified;
 use Wsmallnews\Shop\Http\Middleware\RedirectIfAuthenticated;
 use Wsmallnews\Shop\Http\Middleware\RequirePassword;
 use Wsmallnews\Shop\Livewire\Index;
+use Wsmallnews\Support\Concerns\RegistersSnConfig;
 use Wsmallnews\Support\Features\Modules\Module;
 use Wsmallnews\Support\Features\Modules\ModuleRegistry;
 use Wsmallnews\Support\Features\Site\SiteRegistry;
 
 class ShopServiceProvider extends PackageServiceProvider
 {
+    use RegistersSnConfig;
+
     public static string $name = 'sn-shop';
 
     public static string $viewNamespace = 'sn-shop';
@@ -39,7 +42,6 @@ class ShopServiceProvider extends PackageServiceProvider
          */
         $package->name(static::$name)
             ->hasCommands($this->getCommands())
-            ->hasConfigFile()
             ->hasMigrations($this->getMigrations())
             ->hasTranslations()
             ->hasViews(static::$viewNamespace);
@@ -47,6 +49,8 @@ class ShopServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
+        $this->registerSnConfig();
+
         // 模块身份登记（ModuleRegistry 单一事实源：类反查/存在性校验/插件实例）
         ModuleRegistry::register(new Module(
             id: static::$name,
@@ -107,7 +111,7 @@ class ShopServiceProvider extends PackageServiceProvider
 
             $pipeline = $this->app->make(ShopSiteServices::class)->pipeline();
 
-            $pipeline->registerAll(app(SiteRegistry::class)->forPlugin(app(ShopPlugin::class)->getId()));
+            $pipeline->registerAll(app(SiteRegistry::class)->all());
             $pipeline->finish();
         });
     }

@@ -10,7 +10,7 @@ class Profile extends Base
     {
         Seo::title(__('sn-shop::shop.frontend.profile'))->robots('noindex');
         $breadcrumbs = [
-            ['label' => __('sn-shop::shop.frontend.profile'), 'url' => $this->site()?->route('profile')],
+            ['label' => __('sn-shop::shop.frontend.profile'), 'url' => $this->snRoute('profile')],
         ];
 
         return view('sn-shop::livewire.profile', [

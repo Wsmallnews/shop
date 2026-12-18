@@ -99,6 +99,20 @@ class Cashier extends Base
         ]);
     }
 
+    /**
+     * 余额类渠道同步完成支付：刷新订单并给出成功反馈，收银台随即切换为已支付状态。
+     */
+    #[On('sn-pay-finished')]
+    public function paid(): void
+    {
+        $this->setOrder();
+
+        Notification::make()
+            ->title(__('sn-shop::shop.frontend.pay_success'))
+            ->success()
+            ->send();
+    }
+
     public function render()
     {
         Seo::title(__('sn-shop::shop.frontend.pay_cashier'))->robots('noindex');

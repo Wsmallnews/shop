@@ -6,6 +6,7 @@ namespace Wsmallnews\Shop\Support;
 
 use Wsmallnews\Shop\Exceptions\ShopException;
 use Wsmallnews\Shop\ShopPlugin;
+use Wsmallnews\Support\Support\Utils as SupportUtils;
 
 /**
  * Utility class for Shop package configuration and helpers.
@@ -20,14 +21,14 @@ class Utils
 
     /**
      * Read module config by its full path, e.g. 'options.search.enabled' or 'models'.
-     * Never reads site options — use {@see SiteUtils::getConfig()} for the current site.
+     * Never reads frontend options — use {@see FrontendUtils::getConfig()} for the current shop frontend.
      *
      * @param  string  $name  Full config path under the module root
      * @param  mixed  $default  Default value if not found
      */
     public static function getConfig(string $name, mixed $default = null): mixed
     {
-        return config(self::getPluginId() . ".{$name}", $default);
+        return config(SupportUtils::moduleConfigKey(self::getPluginId()) . ".{$name}", $default);
     }
 
     /**
@@ -47,15 +48,5 @@ class Utils
         }
 
         return $model;
-    }
-
-    /**
-     * Get file directory path with optional type and date.
-     *
-     * @param  string|null  $type  Directory type
-     */
-    public static function getFileDirectory(?string $type = null): string
-    {
-        return self::getConfig('file_directory', 'sn/shop/') . ($type ? $type . '/' : '') . date('Ymd');
     }
 }

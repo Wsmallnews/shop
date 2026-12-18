@@ -11,8 +11,8 @@ class Password extends Base
     {
         Seo::title(__('sn-shop::shop.sidebar.settings_password'))->robots('noindex');
         $breadcrumbs = [
-            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->site()?->route('profile')],
-            ['label' => __('sn-shop::shop.sidebar.settings_password'), 'url' => $this->site()?->route('settings.password')],
+            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->snRoute('profile')],
+            ['label' => __('sn-shop::shop.sidebar.settings_password'), 'url' => $this->snRoute('settings.password')],
         ];
 
         return view('sn-shop::livewire.settings.password', [

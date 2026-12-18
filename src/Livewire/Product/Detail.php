@@ -22,7 +22,7 @@ class Detail extends Base
     #[On('sn-product-buy')]
     public function gotoConfirm(string $type, string $from, string $relate_items): void
     {
-        $this->redirect($this->site()?->route('order.confirm') . '?' . http_build_query([
+        $this->redirect($this->snRoute('order.confirm') . '?' . http_build_query([
             'type' => $type,
             'from' => $from,
             'relate_items' => $relate_items,

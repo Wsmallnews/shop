@@ -38,7 +38,7 @@ class Confirm extends Base
     #[On('sn-order-created')]
     public function gotoCashier(string $order_sn): void
     {
-        $this->redirect($this->site()?->route('pay.cashier') . '?order_sn=' . $order_sn);
+        $this->redirect($this->snRoute('pay.cashier') . '?order_sn=' . $order_sn);
     }
 
     public function render()

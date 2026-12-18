@@ -41,6 +41,8 @@ return [
         'pay_order_missing' => '订单不存在',
         'pay_order_closed' => '订单已失效',
         'pay_order_paid' => '订单已支付',
+        'pay_success' => '支付成功',
+        'pay_success_description' => '订单已支付，感谢您的购买。',
     ],
 
     'general_setting' => [

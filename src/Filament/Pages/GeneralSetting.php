@@ -9,16 +9,15 @@ use Filament\Schemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Wsmallnews\Shop\Settings\GeneralSettings;
-use Wsmallnews\Shop\Support\Utils;
+use Wsmallnews\Support\Features\Site\SiteContext;
 use Wsmallnews\Support\Filament\Concerns\CanBeConfigured;
-use Wsmallnews\Support\Filament\Concerns\InteractsWithSiteSettings;
 use Wsmallnews\Support\Filament\Forms\FormComponents;
 use Wsmallnews\Support\Filament\Pages\PageConfiguration;
+use Wsmallnews\Support\Support\Utils as SupportUtils;
 
 class GeneralSetting extends SettingsPage
 {
     use CanBeConfigured;
-    use InteractsWithSiteSettings;
 
     protected static ?string $configurationClass = PageConfiguration::class;
 
@@ -36,7 +35,7 @@ class GeneralSetting extends SettingsPage
     public function canEdit(): bool
     {
         // Aggregate sites inherit the source site's settings rows: read-only.
-        return ! static::getSite()?->isAggregate();
+        return ! app(SiteContext::class)->requireSite()->isAggregate();
     }
 
     public static function getNavigationLabel(): string
@@ -70,7 +69,7 @@ class GeneralSetting extends SettingsPage
                                             ->maxLength(255),
                                         FormComponents::plainImageUpload('logo')
                                             ->label(__('sn-shop::shop.general_setting.logo'))
-                                            ->directory(Utils::getFileDirectory('settings'))
+                                            ->directory(SupportUtils::getFileDirectory('shop/settings'))
                                             ->uploadingMessage(__('sn-shop::shop.general_setting.logo_uploading')),
                                         Forms\Components\ToggleButtons::make('logo_with_site_name')
                                             ->label(__('sn-shop::shop.general_setting.logo_with_site_name'))
@@ -83,7 +82,7 @@ class GeneralSetting extends SettingsPage
                                             ->label(__('sn-shop::shop.general_setting.favicon'))
                                             ->helperText(__('sn-shop::shop.general_setting.favicon_helper'))
                                             ->imageAspectRatio('1:1')
-                                            ->directory(Utils::getFileDirectory('settings'))
+                                            ->directory(SupportUtils::getFileDirectory('shop/settings'))
                                             ->uploadingMessage(__('sn-shop::shop.general_setting.favicon_uploading')),
                                     ])
                                     ->columns(2)
@@ -103,7 +102,7 @@ class GeneralSetting extends SettingsPage
                                             ->label(__('sn-shop::shop.general_setting.default_og_image'))
                                             ->helperText(__('sn-shop::shop.general_setting.default_og_image_helper'))
                                             ->imageAspectRatio('1.91:1')
-                                            ->directory(Utils::getFileDirectory('settings'))
+                                            ->directory(SupportUtils::getFileDirectory('shop/settings'))
                                             ->uploadingMessage(__('sn-shop::shop.general_setting.default_og_image_uploading')),
                                         Forms\Components\Textarea::make('analytics_code')
                                             ->label(__('sn-shop::shop.general_setting.analytics_code'))
@@ -139,12 +138,12 @@ class GeneralSetting extends SettingsPage
                                         FormComponents::plainImageUpload('wechat_qrcode')
                                             ->label(__('sn-shop::shop.general_setting.wechat_qrcode'))
                                             ->imageAspectRatio('1:1')
-                                            ->directory(Utils::getFileDirectory('settings'))
+                                            ->directory(SupportUtils::getFileDirectory('shop/settings'))
                                             ->uploadingMessage(__('sn-shop::shop.general_setting.wechat_qrcode_uploading')),
                                         FormComponents::plainImageUpload('wechat_official_qrcode')
                                             ->label(__('sn-shop::shop.general_setting.wechat_official_qrcode'))
                                             ->imageAspectRatio('1:1')
-                                            ->directory(Utils::getFileDirectory('settings'))
+                                            ->directory(SupportUtils::getFileDirectory('shop/settings'))
                                             ->uploadingMessage(__('sn-shop::shop.general_setting.wechat_official_qrcode_uploading')),
                                     ])
                                     ->columns(2)

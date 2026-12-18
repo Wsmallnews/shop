@@ -11,8 +11,8 @@ class Profile extends Base
     {
         Seo::title(__('sn-shop::shop.sidebar.settings_profile'))->robots('noindex');
         $breadcrumbs = [
-            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->site()?->route('profile')],
-            ['label' => __('sn-shop::shop.sidebar.settings_profile'), 'url' => $this->site()?->route('settings.profile')],
+            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->snRoute('profile')],
+            ['label' => __('sn-shop::shop.sidebar.settings_profile'), 'url' => $this->snRoute('settings.profile')],
         ];
 
         return view('sn-shop::livewire.settings.profile', [

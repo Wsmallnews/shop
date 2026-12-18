@@ -1,7 +1,7 @@
 @php
     $breadcrumbs = [
-        ['label' => __('sn-shop::shop.frontend.home'), 'url' => $this->site()?->route('index')],
-        ['label' => __('sn-shop::shop.frontend.page_detail'), 'url' => $this->site()?->route('pages.show', $slug)],
+        ['label' => __('sn-shop::shop.frontend.home'), 'url' => $this->snRoute('index')],
+        ['label' => __('sn-shop::shop.frontend.page_detail'), 'url' => $this->snRoute('pages.show', $slug)],
     ];
 @endphp
 

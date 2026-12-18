@@ -4,7 +4,15 @@
 
 <x-dynamic-component :component="$this->getPageContainer()">
     <div class="sn-content">
-        @if ($order)
+        @if ($order && $order->pay_status === \Wsmallnews\Order\Enums\Order\PayStatus::Paid)
+            {{-- 已支付：余额等同步渠道支付完成后直接切换到成功状态 --}}
+            <x-sn-support::empty
+                :icon="Heroicon::OutlinedCheckCircle"
+                icon-color="success"
+                heading="{{ __('sn-shop::shop.frontend.pay_success') }}"
+                description="{{ __('sn-shop::shop.frontend.pay_success_description') }}"
+            />
+        @elseif ($order)
             {{-- 订单金额与支付方式（pay 包组件：选中后向上分发 sn-pay-method-selected，由本页 payStart 处理） --}}
             <div class="sn-container sn-padded w-full">
                 <div class="flex items-end justify-between w-full">

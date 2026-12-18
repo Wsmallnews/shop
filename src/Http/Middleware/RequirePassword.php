@@ -5,7 +5,7 @@ namespace Wsmallnews\Shop\Http\Middleware;
 use Closure;
 use Illuminate\Auth\Middleware\RequirePassword as BaseRequirePassword;
 use Illuminate\Http\Request;
-use Wsmallnews\Shop\Support\SiteUtils;
+use Wsmallnews\Shop\Support\FrontendUtils;
 
 class RequirePassword extends BaseRequirePassword
 {
@@ -28,7 +28,7 @@ class RequirePassword extends BaseRequirePassword
 
             return $this->responseFactory->redirectGuest(
                 $redirectToRoute ? $this->urlGenerator->route($redirectToRoute)
-                    : SiteUtils::route('password.confirm')
+                    : FrontendUtils::route('password.confirm')
             );
         }
 

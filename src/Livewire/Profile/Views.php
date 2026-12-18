@@ -11,8 +11,8 @@ class Views extends Base
     {
         Seo::title(__('sn-shop::shop.sidebar.profile_views'))->robots('noindex');
         $breadcrumbs = [
-            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->site()?->route('profile')],
-            ['label' => __('sn-shop::shop.sidebar.profile_views'), 'url' => $this->site()?->route('profile.views')],
+            ['label' => __('sn-shop::shop.sidebar.profile'), 'url' => $this->snRoute('profile')],
+            ['label' => __('sn-shop::shop.sidebar.profile_views'), 'url' => $this->snRoute('profile.views')],
         ];
 
         return view('sn-shop::livewire.profile.views', [

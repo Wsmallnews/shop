@@ -7,7 +7,6 @@ use Wsmallnews\Product\Livewire\Components\Product\Product;
 use Wsmallnews\Product\Livewire\Components\Product\Products;
 use Wsmallnews\Product\Support\Utils as ProductUtils;
 use Wsmallnews\Shop\ShopPlugin;
-use Wsmallnews\Support\Exceptions\InvalidScopeException;
 use Wsmallnews\Support\Facades\CompositionRegistry as CompositionRegistryFacade;
 use Wsmallnews\Support\Features\Composition\CompositionRenderer;
 use Wsmallnews\Support\Features\Site\Site;
@@ -18,9 +17,9 @@ use Wsmallnews\Support\Features\Site\Site;
  * reach outside the site rendering the composition: the renderer hands the suffixes to the
  * component and to the type's own form/provider, which resolve them against that site.
  *
- * Factories take `(?string $scopeSuffix, array $relatedScopeSuffix)`; `forms` closures receive
- * `($fields, ?Site $site, ?string $scopeSuffix, array $relatedScopeSuffix)` and `provides`
- * closures `($extras, ?Site $site, ?string $scopeSuffix, array $relatedScopeSuffix)`.
+ * Factories take `(?string $partition, array $relatedPartition)`; `forms` closures receive
+ * `($fields, Site $site, ?string $partition, array $relatedPartition)` and `provides`
+ * closures `($extras, Site $site, ?string $partition, array $relatedPartition)`.
  */
 final class RegisterComposition
 {
@@ -34,19 +33,19 @@ final class RegisterComposition
     }
 
     /**
-     * 商品列表。`$scopeSuffix` 限定商品所在分区（null = 站点 base）。
+     * 商品列表。`$partition` 限定商品所在分区（null = 站点 base）。
      *
-     * @param  array<string, string|null>  $relatedScopeSuffix
+     * @param  array<string, string|null>  $relatedPartition
      * @return array<string, mixed>
      */
-    public static function productsType(string $type, string $label, ?string $scopeSuffix = null, array $relatedScopeSuffix = []): array
+    public static function productsType(string $type, string $label, ?string $partition = null, array $relatedPartition = []): array
     {
         return [
             'type' => $type,
             'label' => $label,
-            'scopeSuffix' => $scopeSuffix,
-            'relatedScopeSuffix' => $relatedScopeSuffix,
-            'forms' => fn (array $fields, ?Site $site, ?string $scopeSuffix, array $relatedScopeSuffix) => [],
+            'partition' => $partition,
+            'relatedPartition' => $relatedPartition,
+            'forms' => fn (array $fields, Site $site, ?string $partition, array $relatedPartition) => [],
             'components' => [
                 // 链接由调用处给：公共组件不猜站点路由名
                 Products::class => [
@@ -59,17 +58,17 @@ final class RegisterComposition
     /**
      * 商品详情，同时是上下文提供者：选定的商品并入行上下文袋，供同行后续组件消费。
      *
-     * @param  array<string, string|null>  $relatedScopeSuffix
+     * @param  array<string, string|null>  $relatedPartition
      * @return array<string, mixed>
      */
-    public static function productDetailType(string $type, string $label, ?string $scopeSuffix = null, array $relatedScopeSuffix = []): array
+    public static function productDetailType(string $type, string $label, ?string $partition = null, array $relatedPartition = []): array
     {
         return [
             'type' => $type,
             'label' => $label,
-            'scopeSuffix' => $scopeSuffix,
-            'relatedScopeSuffix' => $relatedScopeSuffix,
-            'forms' => fn (array $fields, ?Site $site, ?string $scopeSuffix, array $relatedScopeSuffix) => self::productDetailForm($site, $scopeSuffix),
+            'partition' => $partition,
+            'relatedPartition' => $relatedPartition,
+            'forms' => fn (array $fields, Site $site, ?string $partition, array $relatedPartition) => self::productDetailForm($site, $partition),
             'components' => [
                 Product::class,
             ],
@@ -79,23 +78,18 @@ final class RegisterComposition
     }
 
     /** 商品详情表单：可选商品限定在本类型自身的数据空间内。 */
-    private static function productDetailForm(?Site $site, ?string $scopeSuffix): array
+    private static function productDetailForm(Site $site, ?string $partition): array
     {
-        // 必选字段不能静默消失（返回 [] 会让必填校验失效、存下无商品的详情块）：
-        // 无站点直接抛，后台编辑一定有站点
-        $scopeable = CompositionRenderer::scopeOfSuffix(
-            $site ?? throw InvalidScopeException::missingScopeable('the product-detail form has no site to resolve its scope against'),
-            $scopeSuffix,
-        );
+        $partition = CompositionRenderer::partitionOf($partition);
 
         $model = ProductUtils::getProductModel();
 
         return [
             Select::make('id')->label(__('sn-shop::shop.content_type.select_product'))
-                ->options($model::up()->forScopeable($scopeable)->limit(30)->pluck('title', 'id'))
+                ->options($model::up()->forSite($site->key, $partition)->limit(30)->pluck('title', 'id'))
                 // A product may leave the listed set after being bound: keep its label readable.
-                ->getOptionLabelUsing(fn ($value): ?string => $model::query()->whereKey($value)->value('title'))
-                ->getSearchResultsUsing(fn (string $search): array => $model::up()->forScopeable($scopeable)->where('title', 'like', "%{$search}%")->limit(30)->pluck('title', 'id')->toArray())
+                ->getOptionLabelUsing(fn ($value): ?string => $model::query()->whereKey($value)->forSite($site->key)->value('title'))
+                ->getSearchResultsUsing(fn (string $search): array => $model::up()->forSite($site->key, $partition)->where('title', 'like', "%{$search}%")->limit(30)->pluck('title', 'id')->toArray())
                 ->placeholder(__('sn-shop::shop.content_type.select_product_placeholder'))
                 ->searchable()
                 ->preload()
@@ -105,17 +99,17 @@ final class RegisterComposition
 
     /**
      * 上下文提供者：在本类型自身的数据空间里查商品，而不是编排记录所在的分区。
-     * 站点缺失或商品不属于该分区时返回空数组：静默失败，不拖垮整页。
+     * 商品不属于该分区时返回空数组：静默失败，不拖垮整页。
      */
     private static function productDetailProvides(): \Closure
     {
-        return function (array $extras, ?Site $site, ?string $scopeSuffix, array $relatedScopeSuffix): array {
-            if (blank($extras['id'] ?? null) || $site === null) {
+        return function (array $extras, Site $site, ?string $partition, array $relatedPartition): array {
+            if (blank($extras['id'] ?? null)) {
                 return [];
             }
 
             $product = ProductUtils::getProductModel()::query()
-                ->forScopeable(CompositionRenderer::scopeOfSuffix($site, $scopeSuffix))
+                ->forSite($site->key, CompositionRenderer::partitionOf($partition))
                 ->find($extras['id']);
 
             return $product ? ['product' => $product] : [];

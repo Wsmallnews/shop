@@ -41,6 +41,8 @@ return [
         'pay_order_missing' => 'Order not found.',
         'pay_order_closed' => 'This order is no longer available.',
         'pay_order_paid' => 'This order has already been paid.',
+        'pay_success' => 'Payment successful',
+        'pay_success_description' => 'The order is paid. Thank you for your purchase.',
     ],
 
     'general_setting' => [

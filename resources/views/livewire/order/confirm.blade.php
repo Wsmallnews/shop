@@ -16,7 +16,7 @@
                 通知 order 包 Confirm 组件（落单时写入订单地址快照） --}}
             <livewire:sn-profile::components.address.choose-address
                 :owner="$user"
-                :manage-url="$this->site()?->route('profile.addresses')"
+                :manage-url="$this->snRoute('profile.addresses')"
             />
 
             {{-- Order confirmation and creation belong to the order component: its recipe is resolved from the
