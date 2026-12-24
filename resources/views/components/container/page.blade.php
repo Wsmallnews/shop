@@ -93,7 +93,7 @@
         </div>
 
         {{-- ===== 页面级容器（sn-page 全站唯一，页面视图禁止再写）：宽度对齐 + 页面节奏 ===== --}}
-        <div class="w-full @container">
+        <div class="w-full @container grow">
             <div class="sn-page">
                 {{ $slot }}
             </div>
