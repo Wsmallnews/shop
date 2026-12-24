@@ -2,13 +2,15 @@
 
 namespace Wsmallnews\Shop\Livewire;
 
-use Wsmallnews\Cms\Support\Utils as CmsUtils;
+use Wsmallnews\Cms\Livewire\Concerns\Navigationable;
 use Wsmallnews\Support\Facades\Seo;
 use Wsmallnews\Support\Models\Page;
 use Wsmallnews\Support\Support\Utils as SupportUtils;
 
 class Index extends Base
 {
+    use Navigationable;
+
     public function render()
     {
         // The home page declares no title (only the site name is printed) and the WebSite structured data.
@@ -20,16 +22,14 @@ class Index extends Base
     }
 
     /**
-     * Home page resolution, same as cms: is_home navigation node → page_id → Page. A missing link
-     * anywhere returns null, and the home page then shows its empty state.
+     * Home page resolution, same as cms: resolve the navigation type through Navigationable (smallest id by
+     * default), then is_home node within that type_id → page_id → Page. A missing link anywhere returns null,
+     * and the home page then shows its empty state.
      */
     protected function getHomePage(): ?Page
     {
-        $navigationModel = new (CmsUtils::getNavigationModel());
-
-        $home = $navigationModel->query()
-            ->normal()
-            ->siteContext()
+        $home = $this->getScopedQuery()
+            ?->normal()
             ->where('options->is_home', true)
             ->first();
 
