@@ -48,7 +48,7 @@ class Cashier extends Base
     }
 
     #[On('sn-pay-method-selected')]
-    public function payStart(string $channel, string $method): void
+    public function payStart(string $channel, string $method, ?string $instrument = null): void
     {
         $this->setOrder();
 
@@ -72,7 +72,13 @@ class Cashier extends Base
 
         // 发起支付：金额默认剩余应付（分批/定金由单据自己决定，收银台不传金额）
         try {
-            $result = Pay::checkout($this->order, $this->user)->via($channel, $method)->pay();
+            $request = Pay::checkout($this->order, $this->user);
+
+            $instrument !== null && $instrument !== $channel
+                ? $request->via($channel, $instrument, $method)
+                : $request->via($channel, $method);
+
+            $result = $request->pay();
         } catch (PayException $e) {
             // pay throws user-facing messages already translated (余额不足、渠道下不了单、...)
             $this->refuse($e->getMessage());
