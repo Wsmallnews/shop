@@ -7,6 +7,7 @@ use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Wsmallnews\Shop\Support\Utils;
 use Wsmallnews\Support\Filament\Concerns\RegistersSites;
+use Wsmallnews\Support\Filament\SupportBundle;
 
 /**
  * Site-owning shop plugin: every panel site gets a shop frontend via ->frontend(),
@@ -26,6 +27,10 @@ class ShopPlugin implements Plugin
         // 站点由 panel 派生；shop 只声明自己的前端入口（前缀/域名/guard）。
         if ($this->frontendConfig === null) {
             $this->frontend();
+        }
+
+        if (! $this->hasBundle(SupportBundle::class)) {
+            $this->bundle(SupportBundle::make()->partition('shop'));
         }
 
         // shop 自身零面板组件；产品资源由使用方经 bundle(ProductBundle::make()) 挂到同一站点。

@@ -1,10 +1,6 @@
 <?php
 
-use Wsmallnews\Cms\Filament\Pages\Navigation\Footer\FooterNavigationPage;
-use Wsmallnews\Cms\Filament\Pages\Navigation\NavigationPage;
 use Wsmallnews\Shop\Filament\Pages\GeneralSetting;
-use Wsmallnews\Support\Filament\Resources\Compositions\CompositionResource;
-use Wsmallnews\Support\Filament\Resources\Pages\PageResource;
 
 // config for Wsmallnews/Shop
 
@@ -27,16 +23,10 @@ return [
         ],
 
         'resources' => [
-            // support 的编排 / 站点页资源零代码注册：module_id 由注册插件注入，默认落在 main 分区
-            CompositionResource::class,
-            PageResource::class,
+            // support 的编排 / 站点页资源由 SupportBundle 挂载。
         ],
 
         'pages' => [
-            // cms 提供导航页面类，shop 持有自己站点的实例：主导航在站点 base，
-            // 底部导航在 footer 子分区（由页面类 getDefaultPartition() 自述，前台 Footer 组件按它取数）
-            NavigationPage::class,
-            FooterNavigationPage::class,
             GeneralSetting::class,
         ],
     ],

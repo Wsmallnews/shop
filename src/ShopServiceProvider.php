@@ -23,6 +23,8 @@ use Wsmallnews\Shop\Livewire\Index;
 use Wsmallnews\Support\Concerns\RegistersSnConfig;
 use Wsmallnews\Support\Features\Modules\Module;
 use Wsmallnews\Support\Features\Modules\ModuleRegistry;
+use Wsmallnews\Support\Features\Permission\PermissionGroup;
+use Wsmallnews\Support\Features\Permission\PermissionRegistry;
 use Wsmallnews\Support\Features\Site\SiteRegistry;
 
 class ShopServiceProvider extends PackageServiceProvider
@@ -64,6 +66,15 @@ class ShopServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        $registry = $this->app->make(PermissionRegistry::class);
+
+        $registry->register(PermissionGroup::crud(
+            module: static::$name,
+            key: 'general_setting',
+            label: fn (): string => __('sn-shop::shop.general_setting_page.navigation_label'),
+            abilities: ['viewAny', 'update'],
+        ));
+
         // 定义中间件别名
         $this->app['router']->aliasMiddleware('shop-auth', Authenticate::class);
         $this->app['router']->aliasMiddleware('shop-guest', RedirectIfAuthenticated::class);
