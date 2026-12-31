@@ -3,8 +3,8 @@
 
     $siteName = filled($general->site_name) ? $general->site_name : config('app.name');
 
-    // logo 默认是空字符串，files_url('') 会得到站点根地址，需要先判断
-    $logoUrl = filled($general->logo) ? files_url($general->logo) : null;
+    // logo 默认是空字符串，media_url('') 返回 null；显式判空保持语义清晰
+    $logoUrl = filled($general->logo) ? media_url($general->logo) : null;
 
     // 底部导航为空时（未建树），footer 退化为 品牌区 + 合规条
     $hasNavs = $groups->isNotEmpty() || $flats->isNotEmpty();
@@ -59,13 +59,13 @@
                     <div class="mt-auto flex gap-4">
                         @if ($general->wechat_official_qrcode)
                             <figure class="flex flex-col items-center gap-1 group">
-                                <img class="w-18 h-18 rounded-lg sn-ring-card bg-gray-50 dark:bg-gray-800 p-1.5 sn-motion-scale" src="{{ files_url($general->wechat_official_qrcode) }}" alt="{{ __('sn-shop::shop.frontend.official_qrcode') }}" loading="lazy" />
+                                <img class="w-18 h-18 rounded-lg sn-ring-card bg-gray-50 dark:bg-gray-800 p-1.5 sn-motion-scale" src="{{ media_url($general->wechat_official_qrcode) }}" alt="{{ __('sn-shop::shop.frontend.official_qrcode') }}" loading="lazy" />
                                 <figcaption class="sn-tip-text">{{ __('sn-shop::shop.frontend.official_account') }}</figcaption>
                             </figure>
                         @endif
                         @if ($general->wechat_qrcode)
                             <figure class="flex flex-col items-center gap-1 group">
-                                <img class="w-18 h-18 rounded-lg sn-ring-card bg-gray-50 dark:bg-gray-800 p-1.5 sn-motion-scale" src="{{ files_url($general->wechat_qrcode) }}" alt="{{ __('sn-shop::shop.frontend.wechat_qrcode') }}" loading="lazy" />
+                                <img class="w-18 h-18 rounded-lg sn-ring-card bg-gray-50 dark:bg-gray-800 p-1.5 sn-motion-scale" src="{{ media_url($general->wechat_qrcode) }}" alt="{{ __('sn-shop::shop.frontend.wechat_qrcode') }}" loading="lazy" />
                                 <figcaption class="sn-tip-text">{{ __('sn-shop::shop.frontend.personal_wechat') }}</figcaption>
                             </figure>
                         @endif

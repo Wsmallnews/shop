@@ -6,7 +6,7 @@
     $settings = app(GeneralSettings::class);
 
     $siteName = filled($settings->site_name) ? $settings->site_name : config('app.name');
-    $logoUrl = filled($settings->logo) ? files_url($settings->logo) : null;
+    $logoUrl = filled($settings->logo) ? media_url($settings->logo) : null;
     $logoWithName = $settings->logo_with_site_name;
 
     $searchEnabled = $this->searchOption('enabled', true);
